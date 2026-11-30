@@ -4,7 +4,6 @@ author; yali sommer
 date: 30.11.2026
 """
 import math
-import time
 import os
 
 
@@ -20,11 +19,11 @@ def split():
         chunk_size = math.ceil(len(content) / num_chunks)
         chunks = [content[i:i + chunk_size] for i in range(0, len(content), chunk_size)]
         for i, chunk in enumerate(chunks):
-            open_splited_files(i, chunks[i])
+            open_and_write(i, chunks[i])
         key_file_maker(len(chunks))
 
 
-def open_splited_files(num, text_to_write):
+def open_and_write(num, text_to_write):
     with open(f"split_data{num}.txt", "w", encoding="utf-8") as file:
         file.write(text_to_write)
         file.close()
@@ -49,7 +48,6 @@ def assemble_data():
 
         with open("output.txt", "w", encoding="utf-8") as output:
             output.write(text_as_string)
-
 
 
 def clean_data():
